@@ -41,15 +41,9 @@
     },
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist",
-    "LICENSE",
-    "README.md"
-  ],
+  "files": ["dist", "LICENSE", "README.md"],
   "lint-staged": {
-    "*.{ts,tsx,js,jsx}": [
-      "biome check --write"
-    ]
+    "*.{ts,tsx,js,jsx}": ["biome check --write"]
   },
   "engines": {
     "node": ">=22.0.0"
@@ -62,14 +56,7 @@
   "bugs": {
     "url": "https://github.com/romankurnovskii/RugCheck-CLI/issues"
   },
-  "keywords": [
-    "rugcheck",
-    "solana",
-    "token",
-    "security",
-    "sdk",
-    "api"
-  ],
+  "keywords": ["rugcheck", "solana", "token", "security", "sdk", "api"],
   "author": {
     "name": "Etemaro",
     "url": "https://github.com/etemaro"
