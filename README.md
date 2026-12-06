@@ -45,12 +45,12 @@ npm install @etemaro/rugcheck
 ### SDK Usage
 
 ```typescript
-import { RugCheckClient, createRugCheckClient } from "@etemaro/rugcheck";
+import { RugCheckClient, createRugCheckClient } from '@etemaro/rugcheck';
 
 // Using the class
 const client = new RugCheckClient({
   apiKey: process.env.RUGCHECK_API_KEY,
-  baseUrl: "https://api.rugcheck.xyz",
+  baseUrl: 'https://api.rugcheck.xyz',
   timeout: 30000,
 });
 
@@ -60,20 +60,20 @@ const client = createRugCheckClient({
 });
 
 // Quick token summary (public)
-const summary = await client.tokenSummary("TokenMintAddress");
+const summary = await client.tokenSummary('TokenMintAddress');
 console.log(`Risk Score: ${summary.score_normalised}/100`);
 console.log(`LP Locked: ${summary.lpLockedPct}%`);
 
 // Search tokens
-const results = await client.search("bonk", 20);
+const results = await client.search('bonk', 20);
 console.log(results);
 
 // Get full report
-const report = await client.tokenReport("TokenMintAddress", true);
+const report = await client.tokenReport('TokenMintAddress', true);
 
 // Bulk analysis (requires auth)
 const bulkResults = await client.bulkSummary({
-  tokens: ["mint1", "mint2", "mint3"],
+  tokens: ['mint1', 'mint2', 'mint3'],
   cacheOnly: false,
 });
 
@@ -113,11 +113,11 @@ npx rugcheck --api-key your-api-key summary TokenMintAddress
 
 ### Constructor Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `apiKey` | `string` | `undefined` | RugCheck API key for authenticated endpoints |
-| `baseUrl` | `string` | `https://api.rugcheck.xyz` | API base URL |
-| `timeout` | `number` | `30000` | Request timeout in milliseconds |
+| Option    | Type     | Default                    | Description                                  |
+| --------- | -------- | -------------------------- | -------------------------------------------- |
+| `apiKey`  | `string` | `undefined`                | RugCheck API key for authenticated endpoints |
+| `baseUrl` | `string` | `https://api.rugcheck.xyz` | API base URL                                 |
+| `timeout` | `number` | `30000`                    | Request timeout in milliseconds              |
 
 ### Token Analysis
 
@@ -126,7 +126,7 @@ npx rugcheck --api-key your-api-key summary TokenMintAddress
 Get quick risk summary for a token.
 
 ```typescript
-const summary = await client.tokenSummary("TokenMintAddress");
+const summary = await client.tokenSummary('TokenMintAddress');
 // Returns: TokenSummary
 ```
 
@@ -135,7 +135,7 @@ const summary = await client.tokenSummary("TokenMintAddress");
 Get full token risk report.
 
 ```typescript
-const report = await client.tokenReport("TokenMintAddress", true);
+const report = await client.tokenReport('TokenMintAddress', true);
 // Returns: Full report object
 ```
 
@@ -144,7 +144,7 @@ const report = await client.tokenReport("TokenMintAddress", true);
 Search tokens by name, symbol, or mint address.
 
 ```typescript
-const results = await client.search("bonk", 20, 0, 0);
+const results = await client.search('bonk', 20, 0, 0);
 // Returns: TokenSearchResult[]
 ```
 
@@ -153,7 +153,7 @@ const results = await client.search("bonk", 20, 0, 0);
 Get insider network analysis.
 
 ```typescript
-const graph = await client.insidersGraph("TokenMintAddress");
+const graph = await client.insidersGraph('TokenMintAddress');
 // Returns: Network graph data
 ```
 
@@ -165,7 +165,7 @@ Get summaries for multiple tokens (requires auth).
 
 ```typescript
 const summaries = await client.bulkSummary({
-  tokens: ["mint1", "mint2", "mint3"],
+  tokens: ['mint1', 'mint2', 'mint3'],
   cacheOnly: false,
 });
 // Returns: TokenSummary[]
@@ -177,7 +177,7 @@ Get detailed reports for multiple tokens (requires auth).
 
 ```typescript
 const reports = await client.bulkReport({
-  tokens: ["mint1", "mint2"],
+  tokens: ['mint1', 'mint2'],
   cacheOnly: false,
 });
 // Returns: unknown[]
@@ -190,7 +190,7 @@ const reports = await client.bulkReport({
 List RugCheck-verified tokens (requires paid API key).
 
 ```typescript
-const { tokens, nextCursor } = await client.verifiedTokens(20, "cursor");
+const { tokens, nextCursor } = await client.verifiedTokens(20, 'cursor');
 // Returns: VerifiedTokensResponse
 ```
 
@@ -199,7 +199,7 @@ const { tokens, nextCursor } = await client.verifiedTokens(20, "cursor");
 Read token verification state.
 
 ```typescript
-const validation = await client.tokenValidation("TokenMintAddress");
+const validation = await client.tokenValidation('TokenMintAddress');
 // Returns: { mint, validated, website, socials }
 ```
 
@@ -208,7 +208,7 @@ const validation = await client.tokenValidation("TokenMintAddress");
 Check if token is eligible for verification.
 
 ```typescript
-const eligibility = await client.verifyEligible("TokenMintAddress");
+const eligibility = await client.verifyEligible('TokenMintAddress');
 // Returns: EligibilityResponse
 ```
 
@@ -232,7 +232,7 @@ const verified = await client.statsVerified();
 Submit vote for a token (requires auth).
 
 ```typescript
-await client.vote({ mint: "TokenMintAddress", side: true });
+await client.vote({ mint: 'TokenMintAddress', side: true });
 // side: true = upvote, false = downvote
 // Returns: { up, down, userVoted }
 ```
@@ -242,7 +242,7 @@ await client.vote({ mint: "TokenMintAddress", side: true });
 Get voting statistics.
 
 ```typescript
-const stats = await client.votes("TokenMintAddress");
+const stats = await client.votes('TokenMintAddress');
 // Returns: { up, down, userVoted }
 ```
 
@@ -262,7 +262,7 @@ const domains = await client.domains(0, 10, true);
 Lookup token address for domain.
 
 ```typescript
-const result = await client.domainLookup("mytoken.token");
+const result = await client.domainLookup('mytoken.token');
 // Returns: { mint: string }
 ```
 
@@ -273,7 +273,7 @@ const result = await client.domainLookup("mytoken.token");
 Get LP vault information (requires auth).
 
 ```typescript
-const lockers = await client.lockers("TokenMintAddress");
+const lockers = await client.lockers('TokenMintAddress');
 // Returns: { lockers: Record<string, LockerInfo>, total: { pct, totalUSDC } }
 ```
 
@@ -292,12 +292,12 @@ const leaderboard = await client.leaderboard(0, 50);
 ## 🔴 Error Handling
 
 ```typescript
-import { RugCheckClient, RugCheckErrorClass } from "@etemaro/rugcheck";
+import { RugCheckClient, RugCheckErrorClass } from '@etemaro/rugcheck';
 
 const client = new RugCheckClient({ apiKey: process.env.RUGCHECK_API_KEY });
 
 try {
-  const summary = await client.tokenSummary("TokenMintAddress");
+  const summary = await client.tokenSummary('TokenMintAddress');
 } catch (error) {
   if (error instanceof RugCheckErrorClass) {
     console.error(`HTTP ${error.status}: ${error.message}`);
@@ -306,7 +306,7 @@ try {
       // Rate limited - retry with backoff
     }
   } else {
-    console.error("Network error:", error);
+    console.error('Network error:', error);
   }
 }
 ```
